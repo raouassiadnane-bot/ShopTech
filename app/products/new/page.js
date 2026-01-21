@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { addProduct } from "../../../store/productsSlice"; // you will create this thunk
+import { addProduct } from "../../../store/productsSlice"; // ✅ Redux thunk
+import { useRouter } from "next/navigation";
 
 export default function AddProductPage() {
   const dispatch = useDispatch();
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
-
   const [form, setForm] = useState({
     name: "",
     category: "",
@@ -16,18 +17,25 @@ export default function AddProductPage() {
     description: "",
   });
 
+  // Avoid hydration errors
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
 
+  // Handle form input
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm({
+      ...form,
+      [name]: name === "price" || name === "quantity" ? Number(value) : value,
+    });
   };
 
+  // Submit form
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(addProduct(form)); // make sure you create this thunk in productsSlice
-    alert("Product added! (redux store updated)");
-    setForm({ name: "", category: "", quantity: 0, price: 0, description: "" });
+    dispatch(addProduct(form))
+      .then(() => router.push("/products")) // redirect after adding
+      .catch((err) => console.error(err));
   };
 
   return (

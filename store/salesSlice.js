@@ -13,14 +13,22 @@ export const fetchSales = createAsyncThunk(
 
 const salesSlice = createSlice({
   name: "sales",
-  initialState: { items: [], status: "idle" },
+  initialState: {
+    items: [],
+    status: "idle",
+  },
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchSales.pending, (state) => { state.status = "loading"; })
+      .addCase(fetchSales.pending, (state) => {
+        state.status = "loading";
+      })
       .addCase(fetchSales.fulfilled, (state, action) => {
         state.items = action.payload;
         state.status = "succeeded";
+      })
+      .addCase(fetchSales.rejected, (state) => {
+        state.status = "failed";
       });
   },
 });

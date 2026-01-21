@@ -1,53 +1,46 @@
-"use client";
+import OpenAI from "openai";
+import { NextResponse } from "next/server";
 
-import { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts } from "../../store/productsSlice";
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
-export default function ProductsPage() {
-  const dispatch = useDispatch();
-  const { items: products, status } = useSelector((state) => state.products);
+export async function POST(req) {
+  try {
+    const { products } = await req.json();
+    console.log("Products received:", products); // ✅ Debug
 
-  const [mounted, setMounted] = useState(false);
+    if (!products || !products.length) {
+      return NextResponse.json({ analysis: "No products found." });
+    }
 
-  useEffect(() => {
-    setMounted(true); // hydration fix
-    if (status === "idle") dispatch(fetchProducts());
-  }, [dispatch, status]);
+    const prompt = `
+You are an AI assistant helping a store admin.
 
-  if (!mounted) return null;
-  if (status === "loading") return <p>Loading products...</p>;
+Analyze the stock data and respond in this exact format:
 
-  return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Products List</h1>
+STOCK_STATUS: OK or NEED_ACTION
 
-      {products.length === 0 && <p>No products available</p>}
+LOW_STOCK_PRODUCTS:
+- product name (current quantity)
 
-      {products.length > 0 && (
-        <table className="min-w-full border border-gray-300">
-          <thead>
-            <tr className="bg-gray-200">
-              <th className="p-2 border">ID</th>
-              <th className="p-2 border">Name</th>
-              <th className="p-2 border">Category</th>
-              <th className="p-2 border">Quantity</th>
-              <th className="p-2 border">Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id} className="text-center">
-                <td className="p-2 border">{p.id}</td>
-                <td className="p-2 border">{p.name}</td>
-                <td className="p-2 border">{p.category}</td>
-                <td className="p-2 border">{p.quantity}</td>
-                <td className="p-2 border">{p.price} DH</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
-  );
+RECOMMENDATIONS:
+- clear actions the admin should take
+
+Products data:
+${JSON.stringify(products, null, 2)}
+`;
+
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+    });
+
+    const analysis = completion.choices[0]?.message?.content || "No analysis returned.";
+
+    return NextResponse.json({ analysis });
+  } catch (error) {
+    console.error("AI Error:", error);
+    return NextResponse.json({ analysis: "Error generating AI analysis." });
+  }
 }

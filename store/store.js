@@ -1,10 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import productReducer from "./productsSlice"; 
-// import salesReducer from "./salesSlice"; // comment for now
+import productsReducer from "./productsSlice";
+import salesReducer from "./salesSlice";
 
 export const store = configureStore({
   reducer: {
-    products: productReducer,
-    // sales: salesReducer, // comment for now
+    products: productsReducer,
+    sales: salesReducer,
   },
 });

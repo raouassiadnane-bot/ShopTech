@@ -1,74 +1,61 @@
 {
   "products": [
     {
-      "id": 1,
-      "name": "Ordinateur Portable",
+      "id": "1",
+      "name": "Laptop X200",
+      "category": "Electronics",
       "quantity": 15,
-      "price": 8000,
-      "category": "Electronics",
-      "description": "Laptop performant pour usage bureautique et professionnel"
-    },
-    {
-      "id": 2,
-      "name": "Smartphone",
-      "quantity": 30,
-      "price": 5000,
-      "category": "Electronics",
-      "description": "Téléphone Android avec écran AMOLED"
-    },
-    {
-      "id": 3,
-      "name": "Chaise de bureau",
-      "quantity": 20,
       "price": 1200,
-      "category": "Furniture",
-      "description": "Chaise ergonomique avec support lombaire"
+      "description": "High-performance laptop for work and gaming."
     },
     {
-      "id": 4,
-      "name": "Café en grains",
-      "quantity": 50,
-      "price": 80,
-      "category": "Food",
-      "description": "Paquet de 1kg de café arabica"
+      "id": "2",
+      "name": "ErgoChair Pro",
+      "category": "Furniture",
+      "quantity": 30,
+      "price": 250,
+      "description": "Ergonomic chair with lumbar support."
+    },
+    {
+      "id": "a1e1",
+      "name": "India Galloway",
+      "category": "Veritatis commodo cu",
+      "quantity": 636,
+      "price": 250,
+      "description": "Et quam rerum omnis "
+    },
+    {
+      "id": "6bb7",
+      "name": "Gpy Tran",
+      "category": "A eveniet non paria",
+      "quantity": 950,
+      "price": 209,
+      "description": "Irure temporibus lab"
+    },
+    {
+      "id": "62b3",
+      "name": "Kelsey Fulton",
+      "category": "Facere consequat Ea",
+      "quantity": 188,
+      "price": 50,
+      "description": "Rerum quam perferend"
+    },
+    {
+      "id": "19f7",
+      "name": "Brett Ball",
+      "category": "Veniam unde assumen",
+      "quantity": 742,
+      "price": 370,
+      "description": "Do eveniet eaque co"
+    },
+    {
+      "id": "9808",
+      "name": "Caryn Smith",
+      "category": "Officiis in ea ea se",
+      "quantity": 836,
+      "price": 729,
+      "description": "Cillum repudiandae n"
     }
   ],
-  "sales": [
-    {
-      "id": 1,
-      "productId": 1,
-      "productName": "Ordinateur Portable",
-      "category": "Electronics",
-      "quantity": 2,
-      "unitPrice": 8000,
-      "date": "2026-01-10T10:30:00Z"
-    },
-    {
-      "id": 2,
-      "productId": 2,
-      "productName": "Smartphone",
-      "category": "Electronics",
-      "quantity": 5,
-      "unitPrice": 5000,
-      "date": "2026-01-12T14:00:00Z"
-    },
-    {
-      "id": 3,
-      "productId": 3,
-      "productName": "Chaise de bureau",
-      "category": "Furniture",
-      "quantity": 3,
-      "unitPrice": 1200,
-      "date": "2026-01-13T09:15:00Z"
-    },
-    {
-      "id": 4,
-      "productId": 4,
-      "productName": "Café en grains",
-      "category": "Food",
-      "quantity": 10,
-      "unitPrice": 80,
-      "date": "2026-01-14T16:45:00Z"
-    }
-  ]
+  "sales": []
 }
